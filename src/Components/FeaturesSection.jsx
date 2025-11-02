@@ -1,5 +1,9 @@
 import first from "../assets/first.png";
 import second from "../assets/second.png";
+import liveinter from "../assets/liveinter.png";
+import summery from "../assets/summery.png";
+import ConversationSummary from "./howitisworkImage/ConversationSummary";
+import New from "./howitisworkImage/New";
 const FeaturesSection = () => {
   return (
     <div
@@ -73,8 +77,9 @@ const FeaturesSection = () => {
                 Live Interview Feedback
               </h2>
               <p className="mt-3 text-base leading-5 text-zinc-600 break-words">
-                Get real-time prompts and live transcripts during calls. Unmask
-                highlights inconsistencies and suggests questions on the spot.
+                Get real-time prompts and live transcripts during calls.
+                HireLens highlights inconsistencies and suggests questions on
+                the spot.
               </p>
             </div>
             <div className="mt-6 mb-4 lg:mb-0">
@@ -84,7 +89,7 @@ const FeaturesSection = () => {
                 width="400"
                 height="300"
                 className="w-full max-w-md h-auto "
-                src="https://camo.githubusercontent.com/3cae61090608b8cbd681f5825ca5ac76af8d8d3ee12024926d51c5480aef5d6c/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067"
+                src={liveinter}
               />
             </div>
             <div className="hidden lg:block absolute bg-[#0055FE] w-1 h-[2.125rem] top-[4rem] -left-[1px]"></div>
@@ -98,7 +103,7 @@ const FeaturesSection = () => {
               width="600"
               height="400"
               className="w-full p-4 rounded-4xl h-auto object-cover object-top"
-              src="https://camo.githubusercontent.com/3cae61090608b8cbd681f5825ca5ac76af8d8d3ee12024926d51c5480aef5d6c/68747470733a2f2f796176757a63656c696b65722e6769746875622e696f2f73616d706c652d696d616765732f696d6167652d313032312e6a7067"
+              src={summery}
             />
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Bot,
   ChevronDown,
@@ -145,28 +145,7 @@ const ApplicantUploadPage = () => {
         </div>
 
         {/* Mobile Menu Dropdown */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className={`md:hidden ${
-                isParentDark ? "bg-neutral-900/95" : "bg-white/95"
-              } backdrop-blur`}
-            >
-              <div className="px-3 pt-2 pb-3 space-y-2">
-                <AnimatedButton
-                  primary
-                  darkMode={isParentDark}
-                  className="w-full"
-                >
-                  Sign out
-                </AnimatedButton>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* OK */}
       </motion.nav>
 
       {/* === Main Content === */}
