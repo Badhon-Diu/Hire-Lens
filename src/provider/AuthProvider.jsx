@@ -18,7 +18,7 @@ const googleProvider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const[newuser , setNewuser]= useState(null);
+  const [newuser, setNewuser] = useState(null);
 
   const createUser = (email, password) => {
     setLoading(true);
@@ -53,6 +53,9 @@ const AuthProvider = ({ children }) => {
     });
   };
 
+  const [allfiels, setAllfiels] = useState([]);
+
+  console.log(allfiels);
   // onAuthStateChange
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -77,7 +80,9 @@ const AuthProvider = ({ children }) => {
     logOut,
     updateUserProfile,
     updateUserName,
-    newuser
+    newuser,
+    allfiels,
+    setAllfiels,
   };
 
   return (

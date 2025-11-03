@@ -9,10 +9,15 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LinkdinUpload from "../Components/FileUpload/LinkdinUpload";
+import ResumeUpload from "../Components/FileUpload/ResumeUpload";
+import { AuthContext } from "../provider/AuthProvider";
 
 export default function ApplicantUploadPage() {
+  const { allfiels, setAllfiels } = useContext(AuthContext);
+  const gitref = useRef();
   const navigate = useNavigate();
 
   // Set isSidebarOpen to false by default for mobile-first approach
@@ -80,6 +85,7 @@ export default function ApplicantUploadPage() {
           size={20}
         />
         <input
+          ref={gitref}
           id="github-url"
           type="text"
           placeholder="https://github.com/username  "
@@ -177,23 +183,48 @@ export default function ApplicantUploadPage() {
               Submit Your Application
             </h1>
 
-            <UploadSection
+            <ResumeUpload
               label="CV / Resume *"
               icon={<UploadCloud size={40} />}
               color="blue"
               text="PDF, DOCX (max. 5MB)"
-            />
+            ></ResumeUpload>
 
-            <UploadSection
+            <LinkdinUpload
               label="LinkedIn Profile"
               icon={<Linkedin size={40} />}
               color="cyan"
               text="PDF of your profile"
-            />
+            ></LinkdinUpload>
+            {/* <FileUploader
+              label="CV / Resume *"
+              icon={<UploadCloud size={40} />}
+              color="blue"
+              text="PDF, DOCX (max. 5MB)"
+            ></FileUploader> */}
+            {/* <UploadSection
+              label="CV / Resume *"
+              icon={<UploadCloud size={40} />}
+              color="blue"
+              text="PDF, DOCX (max. 5MB)"
+            /> */}
+
+            {/* <FileUploader
+              label="LinkedIn Profile"
+              icon={<Linkedin size={40} />}
+              color="cyan"
+              text="PDF of your profile"
+            /> */}
 
             <GithubInput />
 
             <motion.button
+              onClick={() => {
+                setAllfiels([
+                  ...allfiels,
+                  { githublink: gitref.current.value },
+                ]);
+              }}
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)",
@@ -205,7 +236,13 @@ export default function ApplicantUploadPage() {
             </motion.button>
           </div>
         </motion.div>
+
+
+        
       </main>
+
+
+      
     </div>
   );
 }
