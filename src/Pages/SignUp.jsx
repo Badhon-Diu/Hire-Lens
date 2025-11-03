@@ -12,16 +12,26 @@ export default function SignUp() {
 
   const toggleForm = () => setIsLogin(!isLogin);
 
-  const { createUser, signIn, signInWithGoogle } = useContext(AuthContext);
+  const {
+    createUser,
+    signIn,
+    signInWithGoogle,
+    setUser,
+    user,
+    updateUserName,
+  } = useContext(AuthContext);
 
-  const handleSignUp = (email, password) => {
+  const handleSignUp = (name, email, password) => {
     createUser(email, password)
       .then((result) => {
         const loggedUser = result.user;
+
         // console.log(loggedUser);
         if (loggedUser) {
           toast.success("Account created successfully!");
           navigate("/");
+          updateUserName(name);
+          setUser(...user, { displayName: name });
         }
       })
       .catch((error) => {
@@ -142,7 +152,11 @@ export default function SignUp() {
             onClick={(e) => {
               e.preventDefault();
               if (!isLogin) {
-                handleSignUp(emailref.current.value, passwordref.current.value);
+                handleSignUp(
+                  nameref.current.value,
+                  emailref.current.value,
+                  passwordref.current.value
+                );
               } else {
                 handleSignInWithEmailAndPassword(
                   emailref.current.value,

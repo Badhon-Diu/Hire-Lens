@@ -167,6 +167,13 @@ export default function Navbar() {
                     >
                       Settings
                     </Link>
+                    <Link
+                      to="/dashboard"
+                      className="block px-3 py-2 rounded-lg hover:bg-gray-100"
+                      onClick={() => setProfileOpen(false)}
+                    >
+                      Dashboard
+                    </Link>
                   </div>
                 )}
               </div>
@@ -218,6 +225,22 @@ export default function Navbar() {
             >
               Demo
             </Link>
+            <Link
+              to="/dashboard"
+              className="hover:text-black"
+              onClick={() => setMenuOpen(false)}
+            >
+              Dashboard
+            </Link>
+            {user && (
+              <Link
+                // to="/demo"
+                className="hover:text-black"
+                onClick={() => setMenuOpen(false)}
+              >
+                Profile
+              </Link>
+            )}
             <a
               onClick={(e) => {
                 e.preventDefault();
