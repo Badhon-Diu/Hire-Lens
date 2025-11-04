@@ -249,7 +249,7 @@ const ApplicantUploadPage = () => {
                 whileTap={{ scale: 0.98 }}
                 className="w-full bg-gradient-to-r from-indigo-600 to-[#B862FE] text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-400"
               >
-                Unmask
+                Hirelens
               </motion.button>
             </div>
           </motion.div>

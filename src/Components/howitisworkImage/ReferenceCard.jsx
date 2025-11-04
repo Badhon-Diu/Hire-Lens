@@ -8,7 +8,7 @@ export default function ReferenceCard() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="relative max-w-3xl mx-auto bg-white/80 backdrop-blur-md border ml-10 border-gray-200 rounded-xl shadow-lg p-6 overflow-hidden"
+      className="relative w-full bg-white/80 backdrop-blur-md border  border-gray-200 rounded-xl shadow-lg p-4 sm:p-6 overflow-hidden"
     >
       {/* Floating gradient blur blob */}
       <div className="absolute top-[-10%] left-[-15%] w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-linear-to-br from-blue-300 to-indigo-300 rounded-full opacity-20 blur-3xl" />

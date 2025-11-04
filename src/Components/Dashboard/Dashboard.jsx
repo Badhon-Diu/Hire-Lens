@@ -21,7 +21,7 @@ import {
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../provider/AuthProvider";
-
+import hirelogo from "../../assets/hirelogo.svg";
 const Dashboard = () => {
   const { newuser, logOut } = useContext(AuthContext);
   console.log(newuser);
@@ -195,7 +195,9 @@ const Dashboard = () => {
         <div className="p-4 flex items-center justify-between border-b">
           {isSidebarOpen && (
             <div className="flex items-center space-x-2">
-              <Shield className="w-8 h-8 text-indigo-600" />
+             <span className="  px-2 py-1 rounded-full">
+                           <img src={hirelogo} className="w-9 h-9" alt="" srcset="" />
+                         </span>
               <h1 className="text-xl font-bold text-gray-800">HireLens</h1>
             </div>
           )}

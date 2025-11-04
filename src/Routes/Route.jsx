@@ -1,11 +1,11 @@
 import { createBrowserRouter } from "react-router-dom";
-import SingIn  from "../Components/SignIn/SingIn";
+import Dashboard from "../Components/Dashboard/Dashboard";
+import SingIn from "../Components/SignIn/SingIn";
 import ApplicantUploadPage from "../Pages/ApplicantUploadPage";
 import { Mainpage } from "../Pages/Mainpage";
+import ProfileCard from "../Pages/Profile/ProfilePage";
 import SignUp from "../Pages/SignUp";
 import { PrivateRoutes } from "../PrivateRoute/PrivateRoute";
-import Dashboard from "../Components/Dashboard/Dashboard";
-import ProfileCard from "../Pages/Profile/ProfilePage";
 
 const router = createBrowserRouter([
   {
@@ -18,7 +18,12 @@ const router = createBrowserRouter([
   },
   {
     path: "/profile",
-    element: <ProfileCard></ProfileCard>,
+    element: (
+      <PrivateRoutes>
+        {" "}
+        <ProfileCard></ProfileCard>
+      </PrivateRoutes>
+    ),
   },
   {
     path: "/signin",
@@ -26,7 +31,12 @@ const router = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: <Dashboard></Dashboard>,
+    element: (
+      <PrivateRoutes>
+        {" "}
+        <Dashboard></Dashboard>
+      </PrivateRoutes>
+    ),
   },
   {
     path: "/demo",

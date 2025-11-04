@@ -16,7 +16,7 @@ const FeaturesSection = () => {
           How it works
         </h2>
         <p className="mt-2 text-4xl font-medium tracking-tight text-pretty text-black sm:text-5xl sm:text-balance">
-          Unmask helps with everything it checks and hears.
+          HireLens helps with everything it checks and hears.
         </p>
       </div>
 
@@ -37,7 +37,7 @@ const FeaturesSection = () => {
               User Info Check
             </h2>
             <p className="mt-3 text-base leading-5 text-zinc-600 break-words">
-              Upload a CV, LinkedIn, and GitHub. Unmask flags timeline gaps,
+              Upload a CV, LinkedIn, and GitHub. hirelens flags timeline gaps,
               fake profiles, and missing signals.
             </p>
           </div>
@@ -59,7 +59,7 @@ const FeaturesSection = () => {
               Reference Call Automation
             </h2>
             <p className="mt-3 text-base leading-5 text-zinc-600 break-words">
-              Add past references — Unmask automates the call, transcribes
+              Add past references — Hirelens automates the call, transcribes
               responses, and checks them against the candidate's story.
             </p>
           </div>

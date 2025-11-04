@@ -1,13 +1,27 @@
 // src/components/ProfilePage.jsx
 // eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
-import { Home, User, Mail, Building, Calendar, Users, CreditCard, Shield, Smartphone, Globe } from 'lucide-react';
-import { Link } from 'react-router-dom'; // Optional: use <a> if not using React Router
+import { motion } from "framer-motion";
+import {
+  Building,
+  Calendar,
+  CreditCard,
+  Globe,
+  Home,
+  Mail,
+  Shield,
+  Smartphone,
+  User,
+  Users,
+} from "lucide-react";
+import { useContext } from "react";
+import { Link } from "react-router-dom"; // Optional: use <a> if not using React Router
+import { AuthContext } from "../../provider/AuthProvider";
 
 const ProfilePage = () => {
+  const { newuser } = useContext(AuthContext);
   const user = {
-    name: "Siol Kali",
-    email: "kali@gmail.com",
+    name: newuser?.displayName ? newuser.displayName : "Siol Kali",
+    email: newuser?.email ? newuser.email : "sample@gmail.com",
     role: "HR Manager",
     company: "TechCorp Inc.",
     workspace: "TechCorp HR",
@@ -18,7 +32,8 @@ const ProfilePage = () => {
     phone: "+1 (555) 123-4567",
     timezone: "PST (UTC-8)",
     memberSince: "January 2024",
-    avatar: "https://ui-avatars.com/api/?name=Siol+Kali&background=0D8ABC&color=fff",
+    avatar:
+      "https://ui-avatars.com/api/?name=Siol+Kali&background=0D8ABC&color=fff",
   };
 
   const planFeatures = [
@@ -57,7 +72,9 @@ const ProfilePage = () => {
             </div>
             <div>
               <h1 className="text-2xl font-bold">{user.name}</h1>
-              <p className="text-indigo-100">{user.role} • {user.company}</p>
+              <p className="text-indigo-100">
+                {user.role} • {user.company}
+              </p>
               <div className="mt-2 inline-flex items-center px-3 py-1 rounded-full bg-white/20 text-sm">
                 <Shield className="w-4 h-4 mr-1" />
                 {user.plan}
@@ -86,7 +103,9 @@ const ProfilePage = () => {
                 </p>
                 <p className="flex items-start">
                   <Globe className="w-4 h-4 mt-0.5 mr-2 text-gray-500 shrink-0" />
-                  <span className="text-gray-700">{user.location} • {user.timezone}</span>
+                  <span className="text-gray-700">
+                    {user.location} • {user.timezone}
+                  </span>
                 </p>
               </div>
             </div>
@@ -103,11 +122,15 @@ const ProfilePage = () => {
                 </p>
                 <p className="flex items-start">
                   <Users className="w-4 h-4 mt-0.5 mr-2 text-gray-500 shrink-0" />
-                  <span className="text-gray-700">Workspace: {user.workspace}</span>
+                  <span className="text-gray-700">
+                    Workspace: {user.workspace}
+                  </span>
                 </p>
                 <p className="flex items-start">
                   <Users className="w-4 h-4 mt-0.5 mr-2 text-gray-500 shrink-0" />
-                  <span className="text-gray-700">Team Size: {user.teamSize} members</span>
+                  <span className="text-gray-700">
+                    Team Size: {user.teamSize} members
+                  </span>
                 </p>
               </div>
             </div>
@@ -123,7 +146,9 @@ const ProfilePage = () => {
               <div>
                 <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
                   <p className="font-medium text-purple-800">{user.plan}</p>
-                  <p className="text-sm text-purple-600 mt-1">Active • Auto-renews on Dec 3, 2025</p>
+                  <p className="text-sm text-purple-600 mt-1">
+                    Active • Auto-renews on Dec 3, 2025
+                  </p>
                 </div>
               </div>
               <div>
@@ -141,7 +166,9 @@ const ProfilePage = () => {
 
           {/* Plan Features */}
           <div className="mt-6">
-            <h3 className="font-medium text-gray-700 mb-3">Included Features</h3>
+            <h3 className="font-medium text-gray-700 mb-3">
+              Included Features
+            </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {planFeatures.map((feature, i) => (
                 <li key={i} className="flex items-start text-sm text-gray-600">

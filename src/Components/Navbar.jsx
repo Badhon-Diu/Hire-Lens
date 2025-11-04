@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react"; // npm install lucide-react
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import hirelogo from "../assets/hirelogo.svg";
 import { AuthContext } from "../provider/AuthProvider";
 import LoginForm from "./LoginForm";
 export default function Navbar() {
@@ -57,8 +58,8 @@ export default function Navbar() {
         <div className="flex justify-between items-center px-6">
           {/* Logo */}
           <div className="flex items-center gap-2 font-semibold text-lg text-black">
-            <span className="bg-black text-white px-2 py-1 rounded-full">
-              🎭
+            <span className="  px-2 py-1 rounded-full">
+              <img src={hirelogo} className="w-9 h-9" alt="" srcset="" />
             </span>
             HireLens
           </div>
@@ -168,12 +169,21 @@ export default function Navbar() {
                       Settings
                     </Link>
                     <Link
-                      to="/dashboard"
+                      to="/demo"
                       className="block px-3 py-2 rounded-lg hover:bg-gray-100"
                       onClick={() => setProfileOpen(false)}
                     >
-                      Dashboard
+                      Demo
                     </Link>
+                    {user && (
+                      <Link
+                        to="/dashboard"
+                        className="block px-3 py-2 rounded-lg hover:bg-gray-100"
+                        onClick={() => setProfileOpen(false)}
+                      >
+                        Dashboard
+                      </Link>
+                    )}
                   </div>
                 )}
               </div>
@@ -225,16 +235,18 @@ export default function Navbar() {
             >
               Demo
             </Link>
-            <Link
-              to="/dashboard"
-              className="hover:text-black"
-              onClick={() => setMenuOpen(false)}
-            >
-              Dashboard
-            </Link>
             {user && (
               <Link
-                // to="/demo"
+                to="/dashboard"
+                className="hover:text-black"
+                onClick={() => setMenuOpen(false)}
+              >
+                Dashboard
+              </Link>
+            )}
+            {user && (
+              <Link
+                to="/profile"
                 className="hover:text-black"
                 onClick={() => setMenuOpen(false)}
               >
